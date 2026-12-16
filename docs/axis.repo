@@ -1,0 +1,7 @@
+[axis-preview]
+name=AXIS preview
+baseurl=https://zichao-xu.github.io/AXIS-packages/rpm/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://zichao-xu.github.io/AXIS-packages/axis.asc

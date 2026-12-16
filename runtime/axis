@@ -1,0 +1,99 @@
+#!/usr/bin/python3 -I
+"""Linux entry point for the AXIS distribution."""
+
+import os
+import signal
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+root = Path(__file__).resolve().parents[1]
+lib = root / "lib/axis"
+sys.path.insert(0, str(lib))
+
+
+def stop(home):
+    import fcntl
+    import stat
+
+    if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+        raise SystemExit("Stop the foreground process with Ctrl+C on this kernel.")
+    try:
+        with (home / "lock").open("rb") as lock:
+            info = os.fstat(lock.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
+                raise SystemExit("Unexpected state owner.")
+            for row in Path("/proc/locks").read_text().splitlines():
+                fields = row.split()
+                if fields[1:4] != ["FLOCK", "ADVISORY", "WRITE"]:
+                    continue
+                major, minor, ino = fields[5].split(":")
+                if (int(major, 16), int(minor, 16), int(ino)) != (
+                    os.major(info.st_dev),
+                    os.minor(info.st_dev),
+                    info.st_ino,
+                ):
+                    continue
+                pid = int(fields[4])
+                fd = os.pidfd_open(pid)
+                try:
+                    proc = Path("/proc") / str(pid)
+                    args = (proc / "cmdline").read_bytes().split(b"\0")
+                    if (
+                        proc.stat().st_uid != os.geteuid()
+                        or os.fsencode(Path(__file__).resolve()) not in args[:4]
+                    ):
+                        raise SystemExit("Another process owns this state directory.")
+                    if not any(cmd in args for cmd in (b"up", b"join", b"hub")):
+                        raise SystemExit("The state directory is busy.")
+                    try:
+                        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        signal.pidfd_send_signal(fd, signal.SIGTERM)
+                        print("Shutdown requested")
+                        return
+                finally:
+                    os.close(fd)
+    except (FileNotFoundError, ProcessLookupError):
+        pass
+    except OSError as exc:
+        raise SystemExit(f"Unable to stop AXIS. {exc.strerror}") from None
+    raise SystemExit("No running AXIS command for this state directory.")
+
+
+def run():
+    args = sys.argv[1:]
+    if args == ["--version"]:
+        print("AXIS", (lib / "VERSION").read_text().strip())
+        return
+    home = Path("/var/lib/axis-mesh")
+    if args[:1] == ["--home"] and len(args) >= 3:
+        home = Path(args[1])
+        args = args[2:]
+    if args == ["down"]:
+        return stop(home)
+    if args[:1] == ["status"] and len(args) <= 2:
+        dev = args[1] if len(args) == 2 else "axis0"
+        if "/" in dev or not dev:
+            raise SystemExit("Use an interface name.")
+        os.execv(root / "bin/axis-core", ["axis-core", "show", dev])
+    if not args or args in (["--help"], ["-h"]):
+        print(
+            "AXIS Linux preview\nUsage: axis [--home DIR] COMMAND ...\n"
+            "  init ADDRESS     Create a public node card\n"
+            "  sign             Sign a group of node cards\n"
+            "  up DEVICE        Start LAN discovery\n"
+            "  join             Start a WAN node\n"
+            "  hub-init / hub   Create or start a WAN hub\n"
+            "  status [DEVICE]  Show tunnel state (default axis0)\n"
+            "  down             Stop the command owning this home\n"
+            "Use axis COMMAND --help for command options."
+        )
+        return
+    from axis_mesh.mvp import main
+
+    main()
+
+
+if __name__ == "__main__":
+    run()

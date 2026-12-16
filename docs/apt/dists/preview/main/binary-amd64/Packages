@@ -1,0 +1,27 @@
+Package: axis-core
+Version: 0.1.0-1
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: AXIS Packages <86253726+Zichao-xu@users.noreply.github.com>
+Installed-Size: 332
+Homepage: https://github.com/Zichao-xu/AXIS-packages
+Description: AXIS tunnel engine
+Filename: pool/axis-core_0.1.0-1_amd64.deb
+Size: 160838
+SHA256: 03900c44473fda9c51133d70454968a7b99d1e90e36920c821e2111241d6d070
+
+Package: axis
+Version: 0.1.0-1
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: AXIS Packages <86253726+Zichao-xu@users.noreply.github.com>
+Installed-Size: 135
+Depends: axis-core (= 0.1.0-1), python3 (>= 3.10), python3-cryptography, iproute2, openssh-client
+Homepage: https://github.com/Zichao-xu/AXIS-packages
+Description: AXIS secure network with Mesh management
+Filename: pool/axis_0.1.0-1_amd64.deb
+Size: 38230
+SHA256: e480fd07773e76ad9aed7f3eb783ed95f39e85e5f0915cc2be73eddea460b6bc
+

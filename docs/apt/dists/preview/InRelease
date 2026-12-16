@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: AXIS
+Label: AXIS
+Suite: preview
+Codename: preview
+Date: Wed, 16 Dec 2026 00:08:57 GMT
+Architectures: amd64 arm64
+Components: main
+SHA256:
+ de2d983aa994addbd0b12e0e535fabd2bde28b75e058e8366d9940d04b72f187 899 main/binary-amd64/Packages
+ 807e16d8ad6bfa08eb4b137aa5b46b92aa23b156c73a415ff02ed790beb0f495 455 main/binary-amd64/Packages.gz
+ 729cd4e56d7b7b59819dfff5384f220fd86a56d08523d6356a2c583d21ce65ec 899 main/binary-arm64/Packages
+ 52e021a48dd2c2fc8650105920188f8782a1b3afd77b067b4ccd275d1099c613 456 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQHPBAEBCAA5FiEEhvgPamiMYtPUmO8dQOz6Gf1msuYFAmsh1pkbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEEDs+hn9ZrLmbSEL/ih5jiME13JIXevcmbw1
+ZdeQ6zpuyLdA/v5IJtFxBID1Z5cL0Zr4EY5O9xrwj6/PzmuWFsf39Ijt0h3Rumc8
+dsum8oa8W4wuBy86+s5HoIcu+KLJjNP7y/STYutVbxlvUIwIE4UjZJtyqbo+woTy
+oUV6SgXW/mKfMEXHrGcPyRKeA2Uk+3Y7J7ZptYN1Uf83FcjhJrXnr5jfXzlTyQRX
+izTmTeKsfHoaqlWo8iwVXzVJPdiDF+xz7oSsjWX+nSKBO9HNDPm+I9Ng+fAh67a6
+QSGhESzK/PvMgMoIfvL6WKKpjoQNKZBu68JleBMlPy5+wwLwhBU3aMX2XwKJE4ZA
+aw+9eqkZEU03SwU0CeIOYOaTMh5QEFDzBlz2N+e4W10eIiZobXdypC9Nd1BSUUyo
+OM+Oa9M+iraI8avdyIwlSfx0gUpbR9rQPCeVq7fSHaO8P/vlKUoozN0v+JcX7gQ/
+jUbqnhiGNYrBUMCB8KHiNOB8Ymmvohhcz2Jh1NZpwz8rFQ==
+=gCZu
+-----END PGP SIGNATURE-----
