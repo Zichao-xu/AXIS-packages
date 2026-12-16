@@ -6,7 +6,29 @@ This is an experimental distribution for testing. On Linux, **axis** installs Me
 
 ## Linux
 
-Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. The commands require curl. As root, omit sudo.
+Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. As root, omit sudo. Choose one repository per machine.
+
+### Ubuntu 24.04 LTS
+
+Check the [PPA installation results](https://github.com/Zichao-xu/AXIS-packages/actions/runs/49688011046) first. Use the project feed below until your architecture passes.
+
+**1. Add the [AXIS PPA](https://launchpad.net/~zichao-xu/+archive/ubuntu/axis)**
+
+```sh
+sudo add-apt-repository ppa:zichao-xu/axis
+```
+
+**2. Install AXIS**
+
+```sh
+sudo apt install axis
+```
+
+Use `axis-core` for the engine alone. Minimal Ubuntu images may need `software-properties-common` for `add-apt-repository`.
+
+### Project feed for other Linux systems
+
+This setup method requires curl.
 
 **1. Add the repository once** · [Review the setup script](docs/setup.sh)
 
@@ -18,14 +40,14 @@ curl -fsSL https://zichao-xu.github.io/AXIS-packages/setup.sh | sudo sh
 
 | System | Install |
 |---|---|
-| Debian / Ubuntu | `sudo apt install axis` |
+| Debian / Ubuntu (alternative) | `sudo apt install axis` |
 | Fedora | `sudo dnf install axis` |
 | Alpine (root) | `apk add axis` |
 | Arch Linux | `sudo pacman -Syu axis` |
 
 Setup registers the signed feed without installing packages. Arch refreshes the index during the system upgrade in step 2. Use your distribution's package manager for later updates and removal. The original distribution repositories supply system dependencies. Private state under `/var/lib/axis-mesh` remains after package removal.
 
-### Debian and Ubuntu
+### Manual APT feed configuration
 
 For manual setup, verify the key fingerprint before trusting it.
 

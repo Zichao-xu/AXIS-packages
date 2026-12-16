@@ -13,14 +13,22 @@ code{color:#a1ebd8;font-size:15px;overflow-wrap:anywhere}footer{margin-top:3rem;
 <header>AXIS / 0.1.0 PREVIEW</header>
 <h1>Install AXIS on Linux</h1>
 <p>Use <code>axis</code> for the tunnel and Mesh. Choose <code>axis-core</code> for the tunnel engine alone. Both support 64-bit ARM and x86 Linux.</p>
-<h2>1. Add the repository</h2>
+<h2>Ubuntu 24.04 LTS</h2>
+<p>Check <a href="https://github.com/Zichao-xu/AXIS-packages/actions/runs/49688011046">PPA installation results</a> first. Use the project feed below until your architecture passes.</p>
+<p>1. Add the <a href="https://launchpad.net/~zichao-xu/+archive/ubuntu/axis">AXIS PPA</a></p>
+<pre><code>sudo add-apt-repository ppa:zichao-xu/axis</code></pre>
+<p>2. Install AXIS</p>
+<pre><code>sudo apt install axis</code></pre>
+<p>Minimal images may need <code>software-properties-common</code>. Use only one AXIS repository.</p>
+<h2>Project feed</h2>
+<p>1. Add the project repository</p>
 <p>Requires curl. Omit sudo when running as root. <a href="setup.sh">Review setup</a>.</p>
 <pre><code>curl -fsSL https://zichao-xu.github.io/AXIS-packages/setup.sh | sudo sh</code></pre>
-<h2>2. Install AXIS</h2>
+<p>2. Install AXIS</p>
 <p>Debian / Ubuntu</p><pre><code>sudo apt install axis</code></pre>
 <p>Fedora</p><pre><code>sudo dnf install axis</code></pre>
 <p>Alpine (root)</p><pre><code>apk add axis</code></pre>
 <p>Arch Linux · Includes a system upgrade</p><pre><code>sudo pacman -Syu axis</code></pre>
 <p><a href="https://github.com/Zichao-xu/AXIS-packages">All platforms and manual setup</a> · <a href="https://github.com/Zichao-xu/AXIS-packages/releases/tag/v0.1.0">Download packages</a> · <a href="https://github.com/Zichao-xu/AXIS-packages/blob/main/runtime/QUICKSTART.md">Connect two nodes</a></p>
-<footer>Repository signing key<br><code>86F8 0F6A 688C 62D3 D498 EF1D 40EC FA19 FD66 B2E6</code></footer>
+<footer>Project feed signing key (outside Launchpad)<br><code>86F8 0F6A 688C 62D3 D498 EF1D 40EC FA19 FD66 B2E6</code></footer>
 </html>
