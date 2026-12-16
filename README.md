@@ -6,7 +6,7 @@ This is an experimental distribution for testing. On Linux, **axis** installs Me
 
 ## Linux
 
-Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. Review the [installer](docs/install.sh) first. Choose one package.
+Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. Install curl first. Review the [installer](docs/install.sh) first. Choose one package.
 
 ```sh
 curl -fsSLO https://zichao-xu.github.io/AXIS-packages/install.sh
@@ -59,7 +59,7 @@ Server = https://zichao-xu.github.io/AXIS-packages/arch/$arch
 | macOS | Core only. Run `brew tap zichao-xu/axis https://github.com/Zichao-xu/AXIS-packages.git` then `brew install zichao-xu/axis/axis-core`. Uses utun. |
 | OpenWrt | Core IPKs for opkg targets x86_64 and aarch64_cortex-a53. Check `opkg print-architecture` first. The Alpine packages are not OpenWrt APKs. |
 | Windows | The original [v5 bundles](https://github.com/Zichao-xu/AXIS/releases/tag/v5) for x64 and ARM64 contain test-signed drivers. Use only on appropriate test machines. No WinGet submission. |
-| Containers | Build with `docker build -t axis:preview .` and test with `docker run --rm axis:preview --version`. Persist state and provide TUN and NET_ADMIN only for tunnel nodes. |
+| Containers | Run `docker run --rm ghcr.io/zichao-xu/axis:v0.1.0 --version` on Linux amd64 or arm64. Persist state and provide TUN and NET_ADMIN only for tunnel nodes. |
 | Other Linux | Extract the matching signed-release tarball into a protected directory. Keep bin, lib and share together and use `axis/bin/axis`. Install the prerequisites above. |
 | FreeBSD | Awaiting a native tunnel implementation. |
 
@@ -70,3 +70,9 @@ These are project feeds. No distribution or app store endorsement is implied.
 Download `SHA256SUMS`, `SHA256SUMS.asc` and the selected assets. With the independently checked key above, run `gpgv --keyring "$PWD/axis.gpg" SHA256SUMS.asc SHA256SUMS` and `sha256sum -c --ignore-missing SHA256SUMS` in the download directory. Confirm your chosen file is listed and passes.
 
 Linux uses the managed AXIS userspace preview at 943776d with Mesh runtime snapshot 20ffac6. macOS and Windows use the upstream v5 core. Package version numbers are independent of the wire version. Keep both Mesh endpoints and the hub on the same build. See [release notes](RELEASE.md) and [packaging](BUILD.md).
+
+## Preview checks for v0.1.0
+
+- Public feeds installed both packages and initialized a node on Ubuntu 24.04, Fedora 43 and Alpine 3.23 (arm64). [CI](https://github.com/Zichao-xu/AXIS-packages/actions/runs/49680959283) installed the amd64 Debian packages and initialized a node.
+- The public container image initialized a node on arm64 and emulated amd64. Homebrew installed the macOS core and passed its key test. Arch used a local signed repository for the core test.
+- OpenWrt IPK payloads matched the Linux core hashes. OpenWrt and Windows still need device tests. These packaging checks do not establish end-to-end connectivity. First WAN contact requires a reachable hub.
