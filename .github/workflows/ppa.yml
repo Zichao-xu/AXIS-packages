@@ -1,0 +1,46 @@
+name: Verify Ubuntu PPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/ppa.yml]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 110
+    steps:
+      - name: Wait for the signed repository to publish both packages
+        run: |
+          arch=$(dpkg --print-architecture)
+          base=https://ppa.launchpadcontent.net/zichao-xu/axis/ubuntu/dists/noble
+          for attempt in {1..95}; do
+            if curl -fsSL --max-time 15 "$base/main/binary-$arch/Packages.gz" -o "$RUNNER_TEMP/Packages.gz" 2>/dev/null &&
+               gzip -dc "$RUNNER_TEMP/Packages.gz" > "$RUNNER_TEMP/Packages" &&
+               grep -qx 'Package: axis' "$RUNNER_TEMP/Packages" &&
+               grep -qx 'Package: axis-core' "$RUNNER_TEMP/Packages"; then
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "Timed out waiting for $arch packages"
+          exit 1
+      - name: Add the repository and install AXIS
+        run: |
+          sudo add-apt-repository -y ppa:zichao-xu/axis
+          for cmd in axis axis-core axis-tun; do
+            if command -v "$cmd"; then echo "Unexpected install during setup"; exit 1; fi
+          done
+          sudo apt install -y axis
+          for pkg in axis axis-core; do
+            version=$(dpkg-query -W -f='${Version}' "$pkg")
+            apt-cache madison "$pkg" | awk -v v="$version" '$3 == v && index($5, "https://ppa.launchpadcontent.net/zichao-xu/axis/ubuntu") == 1 { found=1 } END { exit !found }'
+          done
+          axis --version
+          axis --home "$RUNNER_TEMP/node" init 10.77.0.1 > "$RUNNER_TEMP/card"
+          test -s "$RUNNER_TEMP/card"
