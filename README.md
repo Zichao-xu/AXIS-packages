@@ -87,7 +87,7 @@ Server = https://zichao-xu.github.io/AXIS-packages/arch/$arch
 | Platform | Preview coverage |
 |---|---|
 | macOS | Core only. Run `brew tap zichao-xu/axis https://github.com/Zichao-xu/AXIS-packages.git` then `brew install zichao-xu/axis/axis-core`. Uses utun. |
-| OpenWrt | Core IPKs for opkg targets x86_64 and aarch64_cortex-a53. Check `opkg print-architecture` first. The Alpine packages are not OpenWrt APKs. |
+| OpenWrt | [Full client and engine](OPENWRT.md) for x86_64 and aarch64_cortex-a53. Use IPK with opkg or signed OpenWrt APK v3 with apk. |
 | Windows | The original [v5 bundles](https://github.com/Zichao-xu/AXIS/releases/tag/v5) for x64 and ARM64 contain test-signed drivers. Use only on appropriate test machines. No WinGet submission. |
 | Containers | Run `docker run --rm ghcr.io/zichao-xu/axis:v0.1.0 --version` on Linux amd64 or arm64. Persist state and provide TUN and NET_ADMIN only for tunnel nodes. |
 | Other Linux | Extract the matching signed-release tarball into a protected directory. Keep bin, lib and share together and use `axis/bin/axis`. Install the prerequisites above. |
