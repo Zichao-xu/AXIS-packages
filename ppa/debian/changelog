@@ -1,0 +1,5 @@
+axis-vpn (0.1.0+ppa1~noble1) noble; urgency=medium
+
+  * Build AXIS and axis-core for Ubuntu 24.04.
+
+ -- AXIS Ubuntu Packages <86253726+Zichao-xu@users.noreply.github.com>  Wed, 16 Dec 2026 00:00:00 +0000

@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(MAKE) -C core build/axis-tun CFLAGS="$(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS) -fno-lto" LIBS="$(shell dpkg-buildflags --get LDFLAGS) -fno-lto"
+
+override_dh_auto_clean:
+	rm -rf core/build
+
+override_dh_auto_test:
+	set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; core/build/axis-tun genkey "$$d/key"; core/build/axis-tun pubkey "$$d/key" > "$$d/pub"; test -s "$$d/pub"
+
+override_dh_auto_install:
+	install -Dm755 core/build/axis-tun debian/axis-core/usr/bin/axis-core
+	ln -s axis-core debian/axis-core/usr/bin/axis-tun
+	install -Dm755 runtime/axis debian/axis/usr/bin/axis
+	install -Dm644 VERSION debian/axis/usr/lib/axis/VERSION
+	ln -s ../../bin/axis-core debian/axis/usr/lib/axis/axis-tun
+	install -Dm644 -t debian/axis/usr/lib/axis/axis_mesh runtime/axis_mesh/*.py
+	install -Dm644 -t debian/axis/usr/share/doc/axis runtime/QUICKSTART.md

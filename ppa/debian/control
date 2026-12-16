@@ -1,0 +1,20 @@
+Source: axis-vpn
+Section: net
+Priority: optional
+Maintainer: AXIS Ubuntu Packages <86253726+Zichao-xu@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/Zichao-xu/AXIS-packages
+Rules-Requires-Root: no
+
+Package: axis-core
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: AXIS encrypted tunnel engine
+ Linux userspace tunnel engine and key management tools for AXIS.
+
+Package: axis
+Architecture: amd64 arm64
+Depends: axis-core (= ${binary:Version}), python3 (>= 3.10), python3-cryptography, openssh-client, iproute2, ${misc:Depends}
+Description: AXIS mesh network client
+ Membership, discovery and tunnel management for AXIS nodes.
