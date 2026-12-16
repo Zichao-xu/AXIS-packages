@@ -6,16 +6,24 @@ This is an experimental distribution for testing. On Linux, **axis** installs Me
 
 ## Linux
 
-Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. Install curl first. Review the [installer](docs/install.sh) first. Choose one package.
+Use 64-bit x86 with AES-NI or 64-bit ARM with crypto extensions. Mesh requires Python 3.10+, cryptography, OpenSSH client tools, iproute2 and TUN for nodes. The commands require curl. As root, omit sudo.
+
+**1. Add the repository once** · [Review the setup script](docs/setup.sh)
 
 ```sh
-curl -fsSLO https://zichao-xu.github.io/AXIS-packages/install.sh
-less install.sh
-sudo sh install.sh axis
-axis --version
+curl -fsSL https://zichao-xu.github.io/AXIS-packages/setup.sh | sudo sh
 ```
 
-The installer adds the project repository on APT, DNF or Alpine systems. Use your distribution's package manager for later updates and removal. The original distribution repositories supply system dependencies. Private state under `/var/lib/axis-mesh` remains after package removal.
+**2. Install AXIS** · Choose the command for your system. Substitute `axis-core` for the engine alone.
+
+| System | Install |
+|---|---|
+| Debian / Ubuntu | `sudo apt install axis` |
+| Fedora | `sudo dnf install axis` |
+| Alpine (root) | `apk add axis` |
+| Arch Linux | `sudo pacman -Syu axis` |
+
+Setup registers the signed feed without installing packages. Arch refreshes the index during the system upgrade in step 2. Use your distribution's package manager for later updates and removal. The original distribution repositories supply system dependencies. Private state under `/var/lib/axis-mesh` remains after package removal.
 
 ### Debian and Ubuntu
 
@@ -42,8 +50,8 @@ After installation, run `axis --help`. Use `sudo axis init 10.77.0.1` on the fir
 
 ### Fedora, Alpine and Arch
 
-- Fedora users can inspect [axis.repo](docs/axis.repo) or use the installer. Run `sudo dnf install axis` once configured.
-- Alpine users can run the installer as root. Run `apk add axis` once configured. The [APK key](docs/axis.rsa.pub) is distinct from the OpenPGP key.
+- Fedora users can inspect [axis.repo](docs/axis.repo) or use the setup command. Run `sudo dnf install axis` once configured.
+- Alpine users can run setup as root. Run `apk add axis` once configured. The [APK key](docs/axis.rsa.pub) is distinct from the OpenPGP key.
 - Arch users can add the verified OpenPGP key with `sudo pacman-key --add axis.gpg` and `sudo pacman-key --lsign-key 86F80F6A688C62D3D498EF1D40ECFA19FD66B2E6`. Append the following to pacman.conf and use `sudo pacman -Syu axis`.
 
 ```ini
